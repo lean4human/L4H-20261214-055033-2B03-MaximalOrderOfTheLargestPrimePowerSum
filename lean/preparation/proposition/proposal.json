@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each positive integer $n$ and each distinct prime divisor $p$ of $n$, let $a_p(n)$ be the unique integer with $p^{a_p(n)}\\le n<p^{a_p(n)+1}$. Set $f(n)=\\sum_{p\\mid n,\\ p\\text{ prime}}p^{a_p(n)}$, with $f(1)=0$ by the empty sum.",
+      "id": "en-prime-powers",
+      "lean_fragment": "let f : ℕ → ℕ := fun n => Finset.sum n.primeFactors (fun p => p ^ Nat.log p n)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $m(x)=\\max_{1\\le n\\le x} f(n)$, where $f(n)$ is the prime-power sum defined below. ",
+      "id": "en-running-maximum",
+      "lean_fragment": "let m : ℕ → ℕ := fun x => (Finset.range (x + 1)).sup f",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does the following asymptotic formula hold?\n$$m(x)=(1+o(1))\\frac{x\\log x}{\\log\\log x}\\qquad (x\\to\\infty)$$",
+      "id": "en-full-limit",
+      "lean_fragment": "Filter.Tendsto\n  (fun x : ℕ => (m x : ℝ) / ((x : ℝ) * Real.log (x : ℝ) / Real.log (Real.log (x : ℝ))))\n  Filter.atTop (nhds (1 : ℝ))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "对每个正整数 $n$ 和它的每个不同素因子 $p$，取满足 $p^{a_p(n)}\\le n<p^{a_p(n)+1}$ 的唯一整数 $a_p(n)$。令 $f(n)=\\sum_{p\\mid n,\\ p\\text{ 为素数}}p^{a_p(n)}$。空和为零，因此 $f(1)=0$。",
+      "id": "zh-prime-powers",
+      "lean_fragment": "let f : ℕ → ℕ := fun n => Finset.sum n.primeFactors (fun p => p ^ Nat.log p n)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "令 $m(x)=\\max_{1\\le n\\le x} f(n)$，其中 $f(n)$ 是下文定义的素数幂之和。",
+      "id": "zh-running-maximum",
+      "lean_fragment": "let m : ℕ → ℕ := fun x => (Finset.range (x + 1)).sup f",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "问下列渐近式是否成立？\n$$m(x)=(1+o(1))\\frac{x\\log x}{\\log\\log x}\\qquad (x\\to\\infty)$$",
+      "id": "zh-full-limit",
+      "lean_fragment": "Filter.Tendsto\n  (fun x : ℕ => (m x : ℝ) / ((x : ℝ) * Real.log (x : ℝ) / Real.log (Real.log (x : ℝ))))\n  Filter.atTop (nhds (1 : ℝ))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-67efa7bcda3817fe4317812b2bf011752f2c946a",
+  "reading": {
+    "en": {
+      "contribution": "This entry states the asymptotic as convergence of a normalized maximum over integer cutoffs. A bounded shift of the cutoff gives the equivalent strict-cutoff formulation in the original paper.",
+      "credit": "Paul Erdős posed the conjecture and proved the corresponding limit superior in Theorem 4. Kenta Kitamura’s fixed Lean development provides a proof of the full limit.",
+      "motivation": "The conjecture measures the largest sum of prime powers attainable below a growing cutoff. The full limit specifies the leading constant at every sufficiently large cutoff.",
+      "statement": "Let $m(x)=\\max_{1\\le n\\le x} f(n)$, where $f(n)$ is the prime-power sum defined below. Does the following asymptotic formula hold?\n$$m(x)=(1+o(1))\\frac{x\\log x}{\\log\\log x}\\qquad (x\\to\\infty)$$",
+      "title": "Maximal order of the sum of largest prime powers"
+    },
+    "zh": {
+      "contribution": "本条目把渐近式表述为整数截断点上的归一化最大值收敛。端点作有界平移，就得到与原刊严格截断等价的命题。",
+      "credit": "保罗·埃尔德什提出猜想，并在定理 4 中证明相应的上极限。Kenta Kitamura 的固定 Lean 开发给出全极限的证明。",
+      "motivation": "这项猜想衡量随截断点增长可达到的最大素数幂和。全极限给出每个充分大截断点上的首项常数。",
+      "statement": "令 $m(x)=\\max_{1\\le n\\le x} f(n)$，其中 $f(n)$ 是下文定义的素数幂之和。问下列渐近式是否成立？\n$$m(x)=(1+o(1))\\frac{x\\log x}{\\log\\log x}\\qquad (x\\to\\infty)$$",
+      "title": "最大素数幂之和的最大阶"
+    }
+  },
+  "repository": "lean4human/L4H-20261214-055033-2B03-MaximalOrderOfTheLargestPrimePowerSum",
+  "review_scope": {
+    "boundary_cases": "n=1 时为空和。Mathlib 将 0 的 primeFactors 定义为空集，故有限集多取 n=0 只添入值 0。固定有限个端点的对数或除法取值不影响 atTop。",
+    "correspondence": {
+      "conclusion": "把 f 的运行最大值转为实数，除以 x log x / log log x。该比值在自然数 atTop 处趋于实数 1，给出原式（5）的肯定命题。",
+      "correspondence": "设 G(t)=t log t / log log t、C(k)=max_{1≤n≤k} f(n)。原刊严格截断最大值在 t>1 时等于 C(⌈t⌉−1)。令 k=⌈t⌉−1，则 k/t、log k/log t 与 log log k/log log t 均趋于 1，故 G(k)/G(t)→1。逆向取 t=k+1，同样的尺度关系得到 C(k)/G(k)→1。两向均保留全极限。",
+      "definitions": "每个不同的素因子 p 贡献不超过 n 的最大 p 幂，指数由 p^a ≤ n < p^(a+1) 唯一确定。对正整数 n，primeFactors 与 Nat.log 分别给出该有限指标集和指数。",
+      "hypotheses": "对所有正整数 n 定义 f。每个 p 是 n 的素因子，故 2 ≤ p ≤ n。截断点 x 沿正整数趋于无穷时自然对数尺度最终为正。命题无密度、同余或解析数论的附加假设。",
+      "reviewer": "site-review-ulhukv00_6oACztw7FIOkYrSbW269c3vKOlL6HAwasE",
+      "scope": "本条为 Erdős Problems 878 第二问及原刊式（5）。原刊定理 4 给出上极限。式（2）的几乎处处陈述、式（6）的两个最大值相等和式（17）的差值极限各有独立结论。分类为研究论文中的数论猜想，登记 open-question，原始引文 original-conjecture，Kitamura 固定声明 prior-solution。",
+      "source_statement": "原刊印本第 114 页在式（5）前写道 “I conjecture but can not prove that”。同页式（4）前定义 m(x) 为正整数 n 严格小于 x 时 f(n) 的最大值。第 113 页定义 f。 https://users.renyi.hu/~p_erdos/1984-16.pdf#page=2"
+    },
+    "dependencies": "冻结命题只导入 Mathlib，通过自然数素因子、整数对数、有限和与上确界、实数对数及过滤器定义。外部证明属于单独的固定提交，引用可按其 Apache 2.0 LICENSE 和 NOTICE 核对。本站证明状态以同一冻结目标对应证明 PR、固定 head 和同次正式 CI 回执为准。 https://github.com/KitaKen1/erdos-878-lean/blob/d4a8eecf0606b3eee7342c2040a31c8c30eb5d76/LICENSE https://github.com/KitaKen1/erdos-878-lean/blob/d4a8eecf0606b3eee7342c2040a31c8c30eb5d76/NOTICE",
+    "domains": "素因子、指数、求和结果、截断点与有限最大值均在自然数中。Lean 在取比值时将最大值与端点提升到实数，以自然对数和实数除法归一化。",
+    "nonvacuity": "每个 x≥1 都包含可取的 n=1，每个 x≥2 都包含 n=2 并给出正的候选值。自然数端点无上界，且归一化尺度在 x>e 时为正。",
+    "preparer": "site-publication-67efa7bcda3817fe4317812b2bf011752f2c946a",
+    "reviewer": "site-review-ulhukv00_6oACztw7FIOkYrSbW269c3vKOlL6HAwasE",
+    "source_sha256": "dc59f320e22b308d6398f0bbf645e55098fef10a078fe611f9002f937033533a",
+    "target_digest": "176c0c79169f825cd98928b7e8be5f8a5bbbd6e9c5a601a84ecd88f45cc47d01"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul Erdős"
+    ],
+    "locator": "Paul Erdős, printed page 114, conjecture (5). Definition of the prime-power sum on page 113.",
+    "path": "README.md",
+    "prior_credit": "Paul Erdős posed the full limit and proved the corresponding limit superior in Theorem 4 of the same paper. Kenta Kitamura's fixed Lean development supplies a proof of the full limit for natural endpoints.",
+    "revision": "67efa7bcda3817fe4317812b2bf011752f2c946a",
+    "sha256": "dc59f320e22b308d6398f0bbf645e55098fef10a078fe611f9002f937033533a"
+  },
+  "source_digest": "dc59f320e22b308d6398f0bbf645e55098fef10a078fe611f9002f937033533a",
+  "sources": {
+    "README.md": {
+      "sha256": "dc59f320e22b308d6398f0bbf645e55098fef10a078fe611f9002f937033533a"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := (\nlet f : ℕ → ℕ := fun n => Finset.sum n.primeFactors (fun p => p ^ Nat.log p n)\nlet m : ℕ → ℕ := fun x => (Finset.range (x + 1)).sup f\nFilter.Tendsto\n  (fun x : ℕ => (m x : ℝ) / ((x : ℝ) * Real.log (x : ℝ) / Real.log (Real.log (x : ℝ))))\n  Filter.atTop (nhds (1 : ℝ))\n)\n",
+    "state": "preparing",
+    "target_digest": "176c0c79169f825cd98928b7e8be5f8a5bbbd6e9c5a601a84ecd88f45cc47d01"
+  },
+  "target_id": "proposition"
+}
