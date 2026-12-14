@@ -9,5 +9,33 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261214-055033-2B03-MaximalOrderOfTheLargestPrimePowerSum",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "176c0c79169f825cd98928b7e8be5f8a5bbbd6e9c5a601a84ecd88f45cc47d01",
+      "source": {
+        "revision": "360f48e8574ebd3348842d8835de6b846a330fdf",
+        "path": "README.md",
+        "sha256": "694f97c6b1d652ba2b435367c9c42d0aa04c5a62943901ee71ee2106ab729082",
+        "authors": [
+          "Paul Erdős"
+        ],
+        "locator": "Paul Erdős, printed page 114, conjecture (5). Definition of the prime-power sum on page 113.",
+        "prior_credit": "Paul Erdős posed the full limit and proved the corresponding limit superior in Theorem 4 of the same paper. Kenta Kitamura's fixed Lean development supplies a proof of the full limit for natural endpoints."
+      },
+      "reading": {
+        "en": {
+          "statement": "Let $m(x)=\\max_{1\\le n\\le x} f(n)$, where $f(n)$ is the prime-power sum defined below. Does the following asymptotic formula hold?\n$$m(x)=(1+o(1))\\frac{x\\log x}{\\log\\log x}\\qquad (x\\to\\infty)$$",
+          "title": "Maximal order of the sum of largest prime powers",
+          "value": "The conjecture specifies the asymptotic size of the largest prime-power sum attainable below a growing cutoff. A full limit gives the leading constant for every sufficiently large cutoff."
+        },
+        "zh": {
+          "statement": "令 $m(x)=\\max_{1\\le n\\le x} f(n)$，其中 $f(n)$ 是下文定义的素数幂之和。问下列渐近式是否成立？\n$$m(x)=(1+o(1))\\frac{x\\log x}{\\log\\log x}\\qquad (x\\to\\infty)$$",
+          "title": "最大素数幂之和的最大阶",
+          "value": "这项猜想确定了截断点增长时可达到的最大素数幂和的渐近大小。全极限给出所有充分大截断点上的首项常数。"
+        }
+      }
+    }
+  }
 }
