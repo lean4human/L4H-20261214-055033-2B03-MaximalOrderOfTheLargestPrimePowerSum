@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "n=1 没有素因子，有限和为零。n=p^j 且 j≥1 时正好一项，Nat.log p n=j，f(n)=n。",
+      "clause": "en-prime-powers",
+      "conclusion": "Finset.sum 汇总各最大素数幂，得到印本第 113 页的 f(n)。例如 n=12 时贡献为 8 与 9，总和 17。",
+      "definitions": "Nat.log p n 给出满足 p^a ≤ n < p^(a+1) 的 a。指数由 n 的大小确定，p 在 n 的素因数分解中的重数不进入计算。",
+      "dependencies": "使用 Mathlib 的 Nat.primeFactors、Nat.log、自然数幂和 Finset.sum。外部证明的 f 采用同一有限和。 https://github.com/KitaKen1/erdos-878-lean/blob/d4a8eecf0606b3eee7342c2040a31c8c30eb5d76/lean/Erdos878FC.lean#L43",
+      "hypotheses": "primeFactors 的成员在正整数 n 时必须为素数且整除 n，故 p≥2 且 p≤n，幂序列严格增加且首个正指数可取。",
+      "nonvacuity": "n=12 的两个素因子都产生有效项，展示这一定义在非空指标集上按幂上界作实质计算。",
+      "quantifiers": "对每个正整数 n 以及它的每个不同素因子 p，分别选取唯一指数。有限集求和使每个 p 恰好贡献一次。",
+      "scope_and_credit": "英文定义落实 Erdős 在印本第 113 页的 f，供式（5）的最大值取用。同页另定义 F 处理两两互素集合，其指标与本式独立。 https://users.renyi.hu/~p_erdos/1984-16.pdf#page=1",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "在 x=1 时闭截断只取 f(1)=0，Lean 加入 f(0)=0 后值仍是 0。两版截断首次出现 n=2 的阈值相差至多 1。",
+      "clause": "en-running-maximum",
+      "conclusion": "每个正整数 x 上的 m(x) 与题面的闭截断最大值相同。原刊在实端点 t 的值等于取 x=⌈t⌉−1 的这个最大值。",
+      "definitions": "Finset.range (x+1) 包含从 0 到 x 的全部整数。Nat 上的有限 sup 在该非空范围内是实际可取的最大值。",
+      "dependencies": "通过 Mathlib 的 Finset.range 与 Finset.sup 取自然数最大值。上游证明的 maxUpTo 逐项使用同一范围。 https://github.com/KitaKen1/erdos-878-lean/blob/d4a8eecf0606b3eee7342c2040a31c8c30eb5d76/lean/Erdos878FC.lean#L6924",
+      "hypotheses": "英文约定 x 为正整数，故 1≤n≤x 非空。Lean 多收一个 n=0，f(0)=0，所有正整数上的 f 值也非负。",
+      "nonvacuity": "x≥2 时 n=2 可取且 f(2)=2，最大值确实比较正的算术候选。对于任意大的 x，候选集仍有限且非空。",
+      "quantifiers": "每个自然数截断点 x 都固定一个有限集合。对有界范围内的每个 n 取 f(n)，使所有候选都被比较。",
+      "scope_and_credit": "印本第 114 页在式（4）前给出严格截断定义。目录第二问和本条目采用闭截断，端点平移及尺度渐近等价保持式（5）的真假。 https://users.renyi.hu/~p_erdos/1984-16.pdf#page=2",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Lean 的实数对数与除法给出全域函数。在 0、1、2 等小端点的取值不约束趋于无穷的结论。",
+      "clause": "en-full-limit",
+      "conclusion": "Tendsto 指向邻域 nhds 1，正向证明就确立乘法误差 o(1) 的渐近式。否证为同一收敛命题的否定，等价于某个正误差在任意阈值以后仍出现。",
+      "definitions": "分子是实数化的 m(x)，分母整体为 x log x / log log x。嵌套 Real.log 表示取两次自然对数。",
+      "dependencies": "Filter.Tendsto、atTop、nhds 与 Real.log 来自 Mathlib。固定上游将逐端点下界与已证上界合并，得到相同的 Tendsto。 https://github.com/KitaKen1/erdos-878-lean/blob/d4a8eecf0606b3eee7342c2040a31c8c30eb5d76/lean/Erdos878FC.lean#L9836",
+      "hypotheses": "对足够大 x，实数 x>e 且 log log x>0，可以除以该尺度。atTop 只依赖尾部，故有限小端点无需额外假设。",
+      "nonvacuity": "自然数尾部包含任意大的 x，归一化尺度在该尾部为正。仅证明一列趋于无穷的端点达标不足以控制任意 x。",
+      "quantifiers": "对每个实数 ε>0，存在自然数阈值 N，使所有 x≥N 的归一化比值与 1 的距离小于 ε。阈值可随 ε 变化。",
+      "scope_and_credit": "Erdős 的定理 4 给出归一化比值的上极限。Kitamura 第 613 行无参数地证明 parts.ii，其全极限回答式（5）的肯定方向。 https://github.com/KitaKen1/erdos-878-lean/blob/d4a8eecf0606b3eee7342c2040a31c8c30eb5d76/lean/Erdos878/TrackBEndpointParameters.lean#L613",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "中文明确把 f(1) 约定为零，Lean 通过空素因子集得到同值。n 恰好等于 p 的幂时下界允许相等。",
+      "clause": "zh-prime-powers",
+      "conclusion": "有限和逐个加上最大 p 幂。以 n=6 为例，p=2 的指数是 2，p=3 的指数是 1，故 f(6)=7。",
+      "definitions": "中文不等式规定 n 可等于下方素数幂，同时必须小于下一幂。Nat.log p n 正是该下方幂的指数。",
+      "dependencies": "Nat.primeFactors 提供无重复指标，Nat.log 计算底为 p 的整数对数。中文求和条件与这两个定义逐项对应。",
+      "hypotheses": "p 整除 n 且为素数，p≥2 并满足 p≤n。因此唯一整数指数至少为 1，可由 Lean 自然数表达。",
+      "nonvacuity": "在 n=6 时 4 可作为 p=2 的贡献，尽管 4 不整除 6，具体体现原刊将幂限制在 n 以下的规则。",
+      "quantifiers": "中文「每个正整数」统领 n，「每个不同素因子」统领 p。每对 n、p 对应一个唯一的整数指数。",
+      "scope_and_credit": "中文假设对应 Erdős 印本第 113 页的求和式和素因子说明。该定义供本站式（5）使用。 https://users.renyi.hu/~p_erdos/1984-16.pdf#page=1",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "在 x=2 时闭截断允许 n=2 并得到 m(2)=2。原刊严格截断在 t=3 取得同一候选集合。",
+      "clause": "zh-running-maximum",
+      "conclusion": "当 x 为正整数时自然数 sup 与中文 m(x) 同值。原刊整数端点 x 上的严格截断对应中文闭截断的 x−1。",
+      "definitions": "Finset.range (x+1) 的严格成员条件 n<x+1 等同于 n≤x，随后 sup 取这些 n 的 f 值的最大值。",
+      "dependencies": "该最大值依赖此前的 f 定义和自然数有限上确界。实数化发生在归一化时，保留有限最大值的顺序。",
+      "hypotheses": "中文假设将 x 限定为正整数。Lean 允许 0 端点来形成全域函数，所有足够大 x 均满足题面正性。",
+      "nonvacuity": "每个 x≥1 至少容纳 n=1，x 的增长会增加候选。x=2 和 x=3 已能观察到最大值随区间增长。",
+      "quantifiers": "中文公式的 n 遍历满足 1≤n≤x 的全部整数，每个固定 x 对整个区间取最大值。",
+      "scope_and_credit": "中文量词覆盖原刊式（5）的全部截断点意义。严格与闭截断对应关系中的尺度比趋于 1，因此有界移位不损失任何渐近范围。 https://users.renyi.hu/~p_erdos/1984-16.pdf#page=2",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "有限个端点上的约定取值不影响 atTop。正整端点覆盖整个整数尾部，再经 ⌈t⌉−1 转换可得原刊实数尾部。",
+      "clause": "zh-full-limit",
+      "conclusion": "比值趋于 1 与中文式逐向等价。若否证，则有固定 ε>0，使任意阈值之后都有偏离 1 至少 ε 的端点。",
+      "definitions": "中文的 o(1) 是趋于零的乘法误差。尺度最终为正，故误差等于归一化比值减一。",
+      "dependencies": "上游先证明每个正误差的最终下界，再利用已有最终上界。端点参数选择在证明体内完成，parts.ii 的类型无需参数。 https://github.com/KitaKen1/erdos-878-lean/blob/d4a8eecf0606b3eee7342c2040a31c8c30eb5d76/lean/Erdos878/TrackBEndpointBridge.lean#L55",
+      "hypotheses": "取 x>e 便有 log x>1 与 log log x>0，实数除法的归一化分母非零。题面没有限制端点属于某一子列。",
+      "nonvacuity": "给任何阈值都能取更大的整数，并且对于充分大的整数，分子来自非空有限集、分母有意义。",
+      "quantifiers": "中文 x→∞ 结合正整端点约定，要求任意给定正误差在所有充分大的自然数端点内成立。",
+      "scope_and_credit": "中文题面保留 Erdős 原始猜想的全部结论。Kitamura 的归功对应式（5）的完整外部证明，本站验证状态由同一目标的正式证明回执决定。 https://github.com/KitaKen1/erdos-878-lean/blob/d4a8eecf0606b3eee7342c2040a31c8c30eb5d76/lean/Erdos878FC.lean#L12867",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "204b8e122528c98bbbd0f2a7d3864d134563ebf74f99183afd6ea13e4d576d14",
+  "repository": "lean4human/L4H-20261214-055033-2B03-MaximalOrderOfTheLargestPrimePowerSum",
+  "reviewer_operation": "site-review-ulhukv00_6oACztw7FIOkYrSbW269c3vKOlL6HAwasE",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "独立核读 Erdős 作者档案原刊扫描。印本第 113 页定义不同素因子的最大幂之和，第 114 页在式（4）前规定 n<x，在式（5）前明说 “I conjecture but can not prove that”。印本第 116–117 页定理 4 只证上极限等于 1，第 117 页再次写明未证（5）及另一条式（17）。式（6）的 m(x)=M(x) 也有独立量词。卷头及收稿标 1983，作者书目 1984-16 载出版年 1984、页 113–121 和 MR 87k:11007。 https://users.renyi.hu/~p_erdos/1984-16.pdf#page=2 https://users.renyi.hu/~p_erdos/1984-16.pdf#page=5 https://users.renyi.hu/~p_erdos/Erdos.html\n\n冻结稿采用正整数闭截断。令 k=⌈t⌉−1，则原刊最大值为闭截断 m(k)，且 k=t+O(1)，归一化尺度 G(k)/G(t)→1。反向取 t=k+1 亦得尺度比趋一，故保留原式全部量词及证明和否证方向。KaTeX 0.19.1 按原串渲染英文题面 3 式及假设 9 式、中文题面 3 式及假设 8 式。冻结仓库取回的两份文件与本地稿件和目标逐字相符，同版管理详情中的双语字段和 Lean 目标正文也相符，目标 SHA-256 与冻结坐标一致。\n\n同一 revision 3 的管理登记以 Erdős 为原作者，采用 open-question 与 form=conjecture，数论、研究论文和 Erdős 问题标签符合内容。首条引用以 original-conjecture 指向原刊式（5），目录链接定位 878 第二问，第三条以 prior-solution 指向 Kitamura 固定提交第 613 行，题面归功正确。 https://users.renyi.hu/~p_erdos/1984-16.pdf#page=2 https://www.erdosproblems.com/878 https://github.com/KitaKen1/erdos-878-lean/blob/d4a8eecf0606b3eee7342c2040a31c8c30eb5d76/lean/Erdos878/TrackBEndpointParameters.lean#L613\n\n固定第 613 行的有证明体声明调用端点桥接，为任意正误差选取参数并证明其在所有充分大自然数端点满足条件。桥接使用素数选择和装填下界，再与已有最终上界合成 parts.ii。第 630 行是同结论的别名。将固定 Erdos878FC.lean 中的 f、maxUpTo 与 parts.ii 展开，得到和 Target.lean 同样的有限和、最大值、实数商及 Tendsto。固定 Formal Conjectures 目录第 81 行的占位声明提供类型参照。 https://github.com/KitaKen1/erdos-878-lean/blob/d4a8eecf0606b3eee7342c2040a31c8c30eb5d76/lean/Erdos878/TrackBEndpointBridge.lean#L55 https://github.com/KitaKen1/erdos-878-lean/blob/d4a8eecf0606b3eee7342c2040a31c8c30eb5d76/lean/Erdos878FC.lean#L12867 https://github.com/google-deepmind/formal-conjectures/blob/9bc65daced6ad17f08f3fada894af359ce75c38b/FormalConjectures/ErdosProblems/878.lean#L81\n\n固定仓库 LICENSE 为 Apache License 2.0。NOTICE 列出四个改编的 Track B 文件及 Gershon Bialer 的 Apache 2.0 来源，复用代码时沿原许可保留相关署名。上游固定审计文件列出最终声明的公理检查，README 记载作者的运行结果。本次核对固定源码和类型。本站解答仍待相符题仓 PR、固定提交及同次正式 CI 产物和接纳回执。 https://github.com/KitaKen1/erdos-878-lean/blob/d4a8eecf0606b3eee7342c2040a31c8c30eb5d76/LICENSE https://github.com/KitaKen1/erdos-878-lean/blob/d4a8eecf0606b3eee7342c2040a31c8c30eb5d76/NOTICE https://github.com/KitaKen1/erdos-878-lean/blob/d4a8eecf0606b3eee7342c2040a31c8c30eb5d76/lean/Erdos878/TrackBVerification.lean#L210",
+  "source_digest": "dc59f320e22b308d6398f0bbf645e55098fef10a078fe611f9002f937033533a",
+  "target_id": "proposition"
+}
